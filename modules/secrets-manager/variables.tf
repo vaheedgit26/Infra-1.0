@@ -10,7 +10,7 @@ variable "env" {
 
 variable "common_tags" { default = {} }
 
-variable "db_secret_name" {
+variable "secret_name" {
   description = "Secret name to store in Secrets Manager"
   type        = string
   # sensitive   = true
