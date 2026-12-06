@@ -16,21 +16,8 @@ variable "db_secret_name" {
   # sensitive   = true
 }
 
-variable "db_username" {
-  description = "Database username to store in Secrets Manager"
-  type        = string
+variable "secret_values" {
+  description = "Key-value pairs to store in AWS Secrets Manager"
+  type        = map(string)
   sensitive   = true
-}
-
-variable "db_password" {
-  description = "Database password to store in Secrets Manager"
-  type        = string
-  sensitive   = true
-}
-
-variable "jwt_secret" {
-  description = "JWT token to store in Secrets Manager"
-  type        = string
-  sensitive   = true
-  default     = "this-is-default-jwt-web-token-created"
 }
