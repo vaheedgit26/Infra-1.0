@@ -6,7 +6,7 @@ resource "aws_secretsmanager_secret" "secret" {
   tags = merge (
     var.common_tags,
     { 
-      Name = var.db_secret_name
+      Name = var.secret_name
     }
   )
 }
