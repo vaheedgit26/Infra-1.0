@@ -18,7 +18,7 @@ resource "aws_s3_bucket" "bucket" {
     var.common_tags,
     { 
       Name    = var.s3_bucket_name 
-      Purpose = "terraform-backend"
+      Purpose = var.purpose
     }
   )
 
