@@ -1,4 +1,6 @@
+# =======================================================
 # Create ALB
+# =======================================================
 resource "aws_lb" "alb" {
   name                       = "${var.alb_name}-${local.alb_type}"
   internal                   = var.internal
@@ -18,7 +20,9 @@ resource "aws_lb" "alb" {
   )
 }
 
+# =======================================================
 # create HTTP Listener for ALB
+# =======================================================
 resource "aws_lb_listener" "http" {
   count = var.listener_mode == "http" ? 1 : 0
 
@@ -37,7 +41,9 @@ resource "aws_lb_listener" "http" {
   }
 }
 
+# =======================================================
 # Create HTTPS Listener
+# =======================================================
 resource "aws_lb_listener" "https" {
   count = var.listener_mode == "https_only" || var.listener_mode == "http_to_https" ? 1 : 0
 
@@ -69,7 +75,9 @@ resource "aws_lb_listener" "https" {
   }
 }
 
+# =======================================================
 # Redirect HTTP to HTTPS
+# =======================================================
 resource "aws_lb_listener" "http_redirect" {
   count = var.listener_mode == "http_to_https" ? 1 : 0
 
@@ -88,7 +96,9 @@ resource "aws_lb_listener" "http_redirect" {
   }
 }
 
+# =======================================================
 # Create a Listener rule for ALB
+# =======================================================
 resource "aws_lb_listener_rule" "service" {
   for_each = var.services
 
@@ -105,9 +115,27 @@ resource "aws_lb_listener_rule" "service" {
       values = each.value.path_patterns
     }
   }
+
+  dynamic "transform" {
+    for_each = each.value.url_rewrite == null ? [] : [each.value.url_rewrite]
+
+    content {
+      type = "url-rewrite"
+
+      url_rewrite_config {
+        rewrite {
+          regex   = transform.value.regex
+          replace = transform.value.replace
+        }
+      }
+    }
+  }
+
 }
 
+# =======================================================
 # Create Target Group
+# =======================================================
 resource "aws_lb_target_group" "service" {
   for_each = var.services
 
@@ -140,5 +168,3 @@ resource "aws_lb_target_group" "service" {
     Service = each.key
   })
 }
-
-
