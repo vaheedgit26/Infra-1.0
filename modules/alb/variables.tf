@@ -61,6 +61,11 @@ variable "services" {
     health_path   = string
     path_patterns = list(string)
     priority      = number
+
+    url_rewrite = optional(object({
+      regex   = string
+      replace = string
+    }), null)
   }))
 
   validation {
