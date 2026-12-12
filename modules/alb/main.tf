@@ -21,7 +21,7 @@ resource "aws_lb" "alb" {
 }
 
 # =======================================================
-# create HTTP Listener for ALB
+# Create HTTP Listener for ALB
 # =======================================================
 resource "aws_lb_listener" "http" {
   count = var.listener_mode == "http" ? 1 : 0
@@ -35,7 +35,7 @@ resource "aws_lb_listener" "http" {
 
     fixed_response {
       content_type = "text/html"
-      message_body = "<center><h1>Hello, I am from Shopverse Frontend ALB</h1></center>"
+      message_body = "<center><h1>Hello, Iam an ALB</h1></center>"
       status_code  = "200"
     }
   }
@@ -59,7 +59,7 @@ resource "aws_lb_listener" "https" {
 
     fixed_response {
       content_type = "text/html"
-      message_body = "<center><h1>Hello, I am from Shopverse Frontend ALB</h1></center>"
+      message_body = "<center><h1>Hello, Iam an ALB</h1></center>"
       status_code  = "200"
     }
   }
