@@ -93,8 +93,8 @@ variable "database_subnet_count" {
   # default = 1
 
   validation {
-    condition     = (var.tgw_subnet_count > 0) && (var.tgw_subnet_count == var.azs_count) && (var.tgw_subnet_count <= var.max_azs)
-    error_message = "Please provide tgw_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
+    condition     = (var.database_subnet_count > 0) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs)
+    error_message = "Please provide database_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
   }
 }
 
