@@ -121,7 +121,7 @@ variable "public_subnet_cidr" {
   validation {
     # condition     = length(var.public_subnet_cidr) > 0 && length(var.public_subnet_cidr) == var.public_subnet_count && length(var.public_subnet_cidr) <= var.max_azs
 
-    condition     = length(var.public_subnet_cidr) == null || (length(var.public_subnet_cidr) == var.public_subnet_count && length(var.public_subnet_cidr) <= var.max_azs)
+    condition     = var.public_subnet_cidr == null || (length(var.public_subnet_cidr) == var.public_subnet_count && length(var.public_subnet_cidr) <= var.max_azs)
     error_message = "Please provide public_subnet_cidr min:1 max:3 and matches the number of public subnets (var.public_subnet_count)."
   }
 }
@@ -133,7 +133,7 @@ variable "private_subnet_cidr" {
   validation {
     # condition     = length(var.private_subnet_cidr) > 0 && length(var.private_subnet_cidr) == var.private_subnet_count && length(var.private_subnet_cidr) <= var.max_azs
 
-    condition     = length(var.private_subnet_cidr) == null || (length(var.private_subnet_cidr) == var.private_subnet_count && length(var.private_subnet_cidr) <= var.max_azs)
+    condition     = var.private_subnet_cidr == null || (length(var.private_subnet_cidr) == var.private_subnet_count && length(var.private_subnet_cidr) <= var.max_azs)
     error_message = "Please provide private_subnet_cidr min:1 max:3 and matches the number of private subnets (var.private_subnet_count)."
   }
 }
@@ -145,7 +145,7 @@ variable "database_subnet_cidr" {
   validation {
     # condition     = length(var.database_subnet_cidr) > 0 && length(var.database_subnet_cidr) == var.database_subnet_count && length(var.database_subnet_cidr) <= var.max_azs
 
-    condition     = length(var.database_subnet_cidr) == null || (length(var.database_subnet_cidr) == var.database_subnet_count && length(var.database_subnet_cidr) <= var.max_azs)
+    condition     = var.database_subnet_cidr == null || (length(var.database_subnet_cidr) == var.database_subnet_count && length(var.database_subnet_cidr) <= var.max_azs)
     error_message = "Please provide database_subnet_cidr min:1 max:3 and matches the number of database subnets (var.database_subnet_count)."
   }
 }
@@ -155,7 +155,7 @@ variable "tgw_subnet_cidr" {
   default = null
 
   validation {
-    condition     = length(var.tgw_subnet_cidr) == null || (length(var.tgw_subnet_cidr) > 0 && length(var.tgw_subnet_cidr) == var.tgw_subnet_count && length(var.tgw_subnet_cidr) <= var.max_azs)
+    condition     = var.tgw_subnet_cidr == null || (length(var.tgw_subnet_cidr) > 0 && length(var.tgw_subnet_cidr) == var.tgw_subnet_count && length(var.tgw_subnet_cidr) <= var.max_azs)
     error_message = "Please provide tgw_subnet_cidr min:1 max:3 and matches the number of TGW subnets (var.tgw_subnet_count)."
   }
 }
