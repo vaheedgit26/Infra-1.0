@@ -70,34 +70,41 @@ variable "azs_count" {
 
 variable "public_subnet_count" {
   type = number
-  #default = 1
+  # default = 1
 
   validation {
-    # condition     = (var.public_subnet_count > 0) && (var.public_subnet_count == var.azs_count) && (var.public_subnet_count <= var.max_azs)
-    condition     = (var.public_subnet_count >= 0) && (var.public_subnet_count == var.azs_count) && (var.public_subnet_count <= var.max_azs)
-    error_message = "Please provide public_subnet_count min:1 max:2 and matches the number of availability zones (var.azs_count)."
+    condition     = (var.public_subnet_count > 0) && (var.public_subnet_count == var.azs_count) && (var.public_subnet_count <= var.max_azs)
+    error_message = "Please provide public_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
   }
 }
 
 variable "private_subnet_count" {
   type = number
-  #default = 1
+  # default = 1
 
   validation {
-    # condition     = (var.private_subnet_count > 0) && (var.private_subnet_count == var.azs_count) && (var.private_subnet_count <= var.max_azs)
-    condition     = (var.private_subnet_count >= 0) && (var.private_subnet_count == var.azs_count) && (var.private_subnet_count <= var.max_azs)
-    error_message = "Please provide private_subnet_count min:1 max:2 and matches the number of availability zones (var.azs_count)."
+    condition     = (var.private_subnet_count > 0) && (var.private_subnet_count == var.azs_count) && (var.private_subnet_count <= var.max_azs)
+    error_message = "Please provide private_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
   }
 }
 
 variable "database_subnet_count" {
   type = number
-  #default = 1
+  # default = 1
 
   validation {
-    # condition     = (var.database_subnet_count > 0) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs)
-    condition     = (var.database_subnet_count >= 0) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs)
-    error_message = "Please provide database_subnet_count min:1 max:2 and matches the number of availability zones (var.azs_count)."
+    condition     = (var.tgw_subnet_count > 0) && (var.tgw_subnet_count == var.azs_count) && (var.tgw_subnet_count <= var.max_azs)
+    error_message = "Please provide tgw_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
+  }
+}
+
+variable "tgw_subnet_count" {
+  type = number
+  default = 0
+
+  validation {
+    condition     = (var.tgw_subnet_count == 0) || ((var.tgw_subnet_count > 0 ) && (var.tgw_subnet_count == var.azs_count) && (var.tgw_subnet_count <= var.max_azs))
+    error_message = "Please provide tgw_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
   }
 }
 
@@ -105,9 +112,8 @@ variable "public_subnet_cidr" {
   type = list(string)
 
   validation {
-    # condition     = length(var.public_subnet_cidr) > 0 && length(var.public_subnet_cidr) == var.public_subnet_count && length(var.public_subnet_cidr) <= var.max_azs
-    condition     = length(var.public_subnet_cidr) >= 0 && length(var.public_subnet_cidr) == var.public_subnet_count && length(var.public_subnet_cidr) <= var.max_azs
-    error_message = "Please provide public_subnet_cidr min:1 max:2 and matches the number of public subnets (var.public_subnet_count)."
+    condition     = length(var.public_subnet_cidr) > 0 && length(var.public_subnet_cidr) == var.public_subnet_count && length(var.public_subnet_cidr) <= var.max_azs
+    error_message = "Please provide public_subnet_cidr min:1 max:3 and matches the number of public subnets (var.public_subnet_count)."
   }
 }
 
@@ -115,9 +121,8 @@ variable "private_subnet_cidr" {
   type = list(string)
 
   validation {
-    # condition     = length(var.private_subnet_cidr) > 0 && length(var.private_subnet_cidr) == var.private_subnet_count && length(var.private_subnet_cidr) <= var.max_azs
-    condition     = length(var.private_subnet_cidr) >= 0 && length(var.private_subnet_cidr) == var.private_subnet_count && length(var.private_subnet_cidr) <= var.max_azs
-    error_message = "Please provide private_subnet_cidr min:1 max:2 and matches the number of private subnets (var.private_subnet_count)."
+    condition     = length(var.private_subnet_cidr) > 0 && length(var.private_subnet_cidr) == var.private_subnet_count && length(var.private_subnet_cidr) <= var.max_azs
+    error_message = "Please provide private_subnet_cidr min:1 max:3 and matches the number of private subnets (var.private_subnet_count)."
   }
 }
 
@@ -125,8 +130,16 @@ variable "database_subnet_cidr" {
   type = list(string)
 
   validation {
-    # condition     = length(var.database_subnet_cidr) > 0 && length(var.database_subnet_cidr) == var.database_subnet_count && length(var.database_subnet_cidr) <= var.max_azs
-    condition     = length(var.database_subnet_cidr) >= 0 && length(var.database_subnet_cidr) == var.database_subnet_count && length(var.database_subnet_cidr) <= var.max_azs
-    error_message = "Please provide database_subnet_cidr min:1 max:2 and matches the number of database subnets (var.database_subnet_count)."
+    condition     = length(var.database_subnet_cidr) > 0 && length(var.database_subnet_cidr) == var.database_subnet_count && length(var.database_subnet_cidr) <= var.max_azs
+    error_message = "Please provide database_subnet_cidr min:1 max:3 and matches the number of database subnets (var.database_subnet_count)."
+  }
+}
+
+variable "tgw_subnet_cidr" {
+  type = list(string)
+
+  validation {
+    condition     = length(var.tgw_subnet_cidr) == 0 || (length(var.tgw_subnet_cidr) > 0 && length(var.tgw_subnet_cidr) == var.tgw_subnet_count && length(var.tgw_subnet_cidr) <= var.max_azs)
+    error_message = "Please provide tgw_subnet_cidr min:1 max:3 and matches the number of TGW subnets (var.tgw_subnet_count)."
   }
 }
