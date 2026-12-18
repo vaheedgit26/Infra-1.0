@@ -73,7 +73,9 @@ variable "public_subnet_count" {
   default = 0
 
   validation {
-    condition     = (var.public_subnet_count > 0) && (var.public_subnet_count == var.azs_count) && (var.public_subnet_count <= var.max_azs)
+    # condition     = (var.public_subnet_count > 0) && (var.public_subnet_count == var.azs_count) && (var.public_subnet_count <= var.max_azs)
+
+    condition     = (var.public_subnet_count == 0) || ((var.public_subnet_count > 0 ) && (var.public_subnet_count == var.azs_count) && (var.public_subnet_count <= var.max_azs))
     error_message = "Please provide public_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
   }
 }
@@ -83,7 +85,9 @@ variable "private_subnet_count" {
   default = 0
 
   validation {
-    condition     = (var.private_subnet_count > 0) && (var.private_subnet_count == var.azs_count) && (var.private_subnet_count <= var.max_azs)
+    # condition     = (var.private_subnet_count > 0) && (var.private_subnet_count == var.azs_count) && (var.private_subnet_count <= var.max_azs)
+
+    condition     = (var.private_subnet_count == 0) || ((var.private_subnet_count > 0 ) && (var.private_subnet_count == var.azs_count) && (var.private_subnet_count <= var.max_azs))
     error_message = "Please provide private_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
   }
 }
@@ -93,7 +97,9 @@ variable "database_subnet_count" {
   default = 0
 
   validation {
-    condition     = (var.database_subnet_count > 0) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs)
+    # condition     = (var.database_subnet_count > 0) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs)
+
+    condition     = (var.database_subnet_count == 0) || ((var.database_subnet_count > 0 ) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs))
     error_message = "Please provide database_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
   }
 }
