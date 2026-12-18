@@ -117,6 +117,7 @@ resource "aws_subnet" "tgw" {
 # ----------------------------------------------------------
 # Create public route table
 resource "aws_route_table" "public" {
+  count = length(var.public_subnet_cidr) > 0 ? 1 : 0
   vpc_id = aws_vpc.vpc.id
 
   tags = merge(
@@ -130,7 +131,9 @@ resource "aws_route_table" "public" {
 
 # add public route seperately
 resource "aws_route" "public" {
-  route_table_id         = aws_route_table.public.id
+  count = length(var.public_subnet_cidr) > 0 ? 1 : 0
+
+  route_table_id         = aws_route_table.public[0].id
   destination_cidr_block = "0.0.0.0/0"
   gateway_id             = aws_internet_gateway.internet_gateway.id
 
@@ -142,7 +145,7 @@ resource "aws_route_table_association" "public" {
   count = length(var.public_subnet_cidr) > 0 ? length(var.public_subnet_cidr) : 0
   
   subnet_id      = aws_subnet.public[count.index].id                      
-  route_table_id = aws_route_table.public.id
+  route_table_id = aws_route_table.public[0].id
   
    lifecycle {
     create_before_destroy = true  # Ensures new association is created before destroying the old one
@@ -154,6 +157,8 @@ resource "aws_route_table_association" "public" {
 # -----------------------------------------------------------
 # Create private route table
 resource "aws_route_table" "private" {
+  count = length(var.private_subnet_cidr) > 0 ? 1 : 0
+
   vpc_id = aws_vpc.vpc.id
 
   tags = merge(
@@ -169,14 +174,16 @@ resource "aws_route_table" "private" {
 resource "aws_route_table_association" "private" {
   count = length(var.private_subnet_cidr) > 0 ? length(var.private_subnet_cidr) : 0
 
-  subnet_id      = aws_subnet.private[count.index].id   #aws_subnet.private[count.index].id
-  route_table_id = aws_route_table.private.id
+  subnet_id      = aws_subnet.private[count.index].id   
+  route_table_id = aws_route_table.private[0].id
 }
 
 # ----------------------------------------------
 # create database route table 
 # ----------------------------------------------
 resource "aws_route_table" "database" {
+  count = length(var.database_subnet_cidr) > 0 ? 1 : 0
+
   vpc_id = aws_vpc.vpc.id
 
   tags = merge(
@@ -192,14 +199,15 @@ resource "aws_route_table" "database" {
 resource "aws_route_table_association" "database" {
   count = length(var.database_subnet_cidr) > 0 ? length(var.database_subnet_cidr) : 0
 
-  subnet_id      = aws_subnet.database[count.index].id    #aws_subnet.database[count.index].id
-  route_table_id = aws_route_table.database.id
+  subnet_id      = aws_subnet.database[count.index].id    
+  route_table_id = aws_route_table.database[0].id
 }
 
 # ----------------------------------------------
 # create TGW (Transit Gateway) route table 
 # ----------------------------------------------
 resource "aws_route_table" "tgw" {
+  count = length(var.tgw_subnet_cidr) > 0 ? 1 : 0
   vpc_id = aws_vpc.vpc.id
 
   tags = merge(
