@@ -1,4 +1,6 @@
+# ----------------------------------------------
 # create vpc
+# ----------------------------------------------
 resource "aws_vpc" "vpc" {
   cidr_block           = var.vpc_cidr
   instance_tenancy     = "default"
@@ -13,8 +15,9 @@ resource "aws_vpc" "vpc" {
   )
 }
 
-
+# ------------------------------------------------
 # create internet gateway and attach it to vpc
+# ------------------------------------------------
 resource "aws_internet_gateway" "internet_gateway" {
   vpc_id = aws_vpc.vpc.id
 
@@ -27,8 +30,9 @@ resource "aws_internet_gateway" "internet_gateway" {
   depends_on = [aws_vpc.vpc]
 }
 
-
+# ----------------------------------------------
 # create public subnet
+# ----------------------------------------------
 resource "aws_subnet" "public" {
   count = length(var.public_subnet_cidr) > 0 ? length(var.public_subnet_cidr) : 0
   
@@ -47,8 +51,9 @@ resource "aws_subnet" "public" {
   depends_on = [aws_vpc.vpc]
 }
 
-
+# ----------------------------------------------
 # create private subnet
+# ----------------------------------------------
 resource "aws_subnet" "private" {
   count = length(var.private_subnet_cidr) > 0 ? length(var.private_subnet_cidr) : 0
   
@@ -67,8 +72,9 @@ resource "aws_subnet" "private" {
   depends_on = [aws_vpc.vpc]
 }
 
-
+# ----------------------------------------------
 # create database subnet
+# ----------------------------------------------
 resource "aws_subnet" "database" {
   count = length(var.database_subnet_cidr) > 0 ? length(var.database_subnet_cidr) : 0
   
@@ -87,7 +93,29 @@ resource "aws_subnet" "database" {
 }
 
 
+# ----------------------------------------------
+# create TGW (Transit Gateway) subnet
+# ----------------------------------------------
+resource "aws_subnet" "tgw" {
+  count = length(var.tgw_subnet_cidr) > 0 ? length(var.tgw_subnet_cidr) : 0
+  
+  vpc_id                  = aws_vpc.vpc.id
+  cidr_block              = var.tgw_subnet_cidr[count.index]
+  availability_zone       = local.azs[count.index]
+  map_public_ip_on_launch = false
+
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${local.resource_name}-tgw-subnet-${local.azs[count.index]}"
+    }
+  )
+  depends_on = [aws_vpc.vpc]
+}
+
+# ----------------------------------------------
 # create public route table 
+# ----------------------------------------------
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.vpc.id
 
@@ -100,8 +128,9 @@ resource "aws_route_table" "public" {
   depends_on = [aws_subnet.public]
 }
 
-
+# ----------------------------------------------
 # create private route table 
+# ----------------------------------------------
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.vpc.id
 
@@ -114,8 +143,9 @@ resource "aws_route_table" "private" {
   depends_on = [aws_subnet.private]
 }
 
-
+# ----------------------------------------------
 # create database route table 
+# ----------------------------------------------
 resource "aws_route_table" "database" {
   vpc_id = aws_vpc.vpc.id
 
@@ -128,8 +158,9 @@ resource "aws_route_table" "database" {
   depends_on = [aws_subnet.database]
 }
 
-
+# ----------------------------------------------
 # always add route seperately
+# ----------------------------------------------
 resource "aws_route" "public" {
   route_table_id         = aws_route_table.public.id
   destination_cidr_block = "0.0.0.0/0"
@@ -138,8 +169,9 @@ resource "aws_route" "public" {
   depends_on = [aws_route_table.public]
 }
 
-
+# ---------------------------------------------------
 # associate public route table to public subnet
+# ---------------------------------------------------
 resource "aws_route_table_association" "public" {
   count = length(var.public_subnet_cidr) > 0 ? length(var.public_subnet_cidr) : 0
   
@@ -151,7 +183,7 @@ resource "aws_route_table_association" "public" {
   }
 }
 
-# ---------------------------------------------------------------------------------- #
+# =================================================================================================================================== #
 
 # associate private route table to private subnet
 resource "aws_route_table_association" "private" {
