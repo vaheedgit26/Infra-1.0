@@ -70,7 +70,7 @@ variable "azs_count" {
 
 variable "public_subnet_count" {
   type = number
-  # default = 1
+  default = 0
 
   validation {
     condition     = (var.public_subnet_count > 0) && (var.public_subnet_count == var.azs_count) && (var.public_subnet_count <= var.max_azs)
@@ -80,7 +80,7 @@ variable "public_subnet_count" {
 
 variable "private_subnet_count" {
   type = number
-  # default = 1
+  default = 0
 
   validation {
     condition     = (var.private_subnet_count > 0) && (var.private_subnet_count == var.azs_count) && (var.private_subnet_count <= var.max_azs)
@@ -90,7 +90,7 @@ variable "private_subnet_count" {
 
 variable "database_subnet_count" {
   type = number
-  # default = 1
+  default = 0
 
   validation {
     condition     = (var.database_subnet_count > 0) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs)
@@ -110,6 +110,7 @@ variable "tgw_subnet_count" {
 
 variable "public_subnet_cidr" {
   type = list(string)
+  default = null
 
   validation {
     condition     = length(var.public_subnet_cidr) > 0 && length(var.public_subnet_cidr) == var.public_subnet_count && length(var.public_subnet_cidr) <= var.max_azs
@@ -119,6 +120,7 @@ variable "public_subnet_cidr" {
 
 variable "private_subnet_cidr" {
   type = list(string)
+  default = null
 
   validation {
     condition     = length(var.private_subnet_cidr) > 0 && length(var.private_subnet_cidr) == var.private_subnet_count && length(var.private_subnet_cidr) <= var.max_azs
@@ -128,6 +130,7 @@ variable "private_subnet_cidr" {
 
 variable "database_subnet_cidr" {
   type = list(string)
+  default = null
 
   validation {
     condition     = length(var.database_subnet_cidr) > 0 && length(var.database_subnet_cidr) == var.database_subnet_count && length(var.database_subnet_cidr) <= var.max_azs
@@ -137,6 +140,7 @@ variable "database_subnet_cidr" {
 
 variable "tgw_subnet_cidr" {
   type = list(string)
+  default = null
 
   validation {
     condition     = length(var.tgw_subnet_cidr) == 0 || (length(var.tgw_subnet_cidr) > 0 && length(var.tgw_subnet_cidr) == var.tgw_subnet_count && length(var.tgw_subnet_cidr) <= var.max_azs)
