@@ -92,7 +92,6 @@ resource "aws_subnet" "database" {
   depends_on = [aws_vpc.vpc]
 }
 
-
 # ----------------------------------------------
 # create TGW (Transit Gateway) subnet
 # ----------------------------------------------
@@ -113,9 +112,10 @@ resource "aws_subnet" "tgw" {
   depends_on = [aws_vpc.vpc]
 }
 
-# ----------------------------------------------
-# create public route table 
-# ----------------------------------------------
+# -------------------------------------------------
+# create public route table, route and association
+# -------------------------------------------------
+# Create public route table
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.vpc.id
 
@@ -128,9 +128,31 @@ resource "aws_route_table" "public" {
   depends_on = [aws_subnet.public]
 }
 
-# ----------------------------------------------
-# create private route table 
-# ----------------------------------------------
+# add public route seperately
+resource "aws_route" "public" {
+  route_table_id         = aws_route_table.public.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.internet_gateway.id
+
+  depends_on = [aws_route_table.public]
+}
+
+# public route table association with public subnets
+resource "aws_route_table_association" "public" {
+  count = length(var.public_subnet_cidr) > 0 ? length(var.public_subnet_cidr) : 0
+  
+  subnet_id      = aws_subnet.public[count.index].id                      
+  route_table_id = aws_route_table.public.id
+  
+   lifecycle {
+    create_before_destroy = true  # Ensures new association is created before destroying the old one
+  }
+}
+
+# -----------------------------------------------------------
+# create private route table, routes and subnets association 
+# -----------------------------------------------------------
+# Create private route table
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.vpc.id
 
@@ -141,6 +163,14 @@ resource "aws_route_table" "private" {
     }
   )
   depends_on = [aws_subnet.private]
+}
+
+# private route table association with private subnets
+resource "aws_route_table_association" "private" {
+  count = length(var.private_subnet_cidr) > 0 ? length(var.private_subnet_cidr) : 0
+
+  subnet_id      = aws_subnet.private[count.index].id   #aws_subnet.private[count.index].id
+  route_table_id = aws_route_table.private.id
 }
 
 # ----------------------------------------------
@@ -158,45 +188,33 @@ resource "aws_route_table" "database" {
   depends_on = [aws_subnet.database]
 }
 
-# ----------------------------------------------
-# always add route seperately
-# ----------------------------------------------
-resource "aws_route" "public" {
-  route_table_id         = aws_route_table.public.id
-  destination_cidr_block = "0.0.0.0/0"
-  gateway_id             = aws_internet_gateway.internet_gateway.id
-
-  depends_on = [aws_route_table.public]
-}
-
-# ---------------------------------------------------
-# associate public route table to public subnet
-# ---------------------------------------------------
-resource "aws_route_table_association" "public" {
-  count = length(var.public_subnet_cidr) > 0 ? length(var.public_subnet_cidr) : 0
-  
-  subnet_id      = aws_subnet.public[count.index].id                      
-  route_table_id = aws_route_table.public.id
-  
-   lifecycle {
-    create_before_destroy = true  # Ensures new association is created before destroying the old one
-  }
-}
-
-# =================================================================================================================================== #
-
-# associate private route table to private subnet
-resource "aws_route_table_association" "private" {
-  count = length(var.private_subnet_cidr) > 0 ? length(var.private_subnet_cidr) : 0
-
-  subnet_id      = aws_subnet.private[count.index].id   #aws_subnet.private[count.index].id
-  route_table_id = aws_route_table.private.id
-}
-
-# associate database route table to database subnet
+# database route table association with database subnets
 resource "aws_route_table_association" "database" {
   count = length(var.database_subnet_cidr) > 0 ? length(var.database_subnet_cidr) : 0
 
   subnet_id      = aws_subnet.database[count.index].id    #aws_subnet.database[count.index].id
   route_table_id = aws_route_table.database.id
 }
+
+# ----------------------------------------------
+# create TGW (Transit Gateway) route table 
+# ----------------------------------------------
+resource "aws_route_table" "tgw" {
+  vpc_id = aws_vpc.vpc.id
+
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${local.resource_name}-tgw-RT"
+    }
+  )
+  depends_on = [aws_subnet.tgw]
+}
+
+
+
+
+
+
+
+
