@@ -2,6 +2,8 @@ variable "vpc_cidr" {}
 variable "project" {}
 variable "env" {}
 
+variable "vpc_name" {}
+
 variable "vpc_count" {
   type = number
   default = 1
