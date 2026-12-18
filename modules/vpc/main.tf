@@ -31,7 +31,7 @@ resource "aws_internet_gateway" "internet_gateway" {
 }
 
 # ----------------------------------------------
-# create public subnet
+# create public subnets
 # ----------------------------------------------
 resource "aws_subnet" "public" {
   count = length(var.public_subnet_cidr) > 0 ? length(var.public_subnet_cidr) : 0
@@ -52,7 +52,7 @@ resource "aws_subnet" "public" {
 }
 
 # ----------------------------------------------
-# create private subnet
+# create private subnets
 # ----------------------------------------------
 resource "aws_subnet" "private" {
   count = length(var.private_subnet_cidr) > 0 ? length(var.private_subnet_cidr) : 0
@@ -73,7 +73,7 @@ resource "aws_subnet" "private" {
 }
 
 # ----------------------------------------------
-# create database subnet
+# create database subnets
 # ----------------------------------------------
 resource "aws_subnet" "database" {
   count = length(var.database_subnet_cidr) > 0 ? length(var.database_subnet_cidr) : 0
@@ -93,7 +93,7 @@ resource "aws_subnet" "database" {
 }
 
 # ----------------------------------------------
-# create TGW (Transit Gateway) subnet
+# create TGW (Transit Gateway) subnets
 # ----------------------------------------------
 resource "aws_subnet" "tgw" {
   count = length(var.tgw_subnet_cidr) > 0 ? length(var.tgw_subnet_cidr) : 0
@@ -112,9 +112,9 @@ resource "aws_subnet" "tgw" {
   depends_on = [aws_vpc.vpc]
 }
 
-# -------------------------------------------------
-# create public route table, route and association
-# -------------------------------------------------
+# ----------------------------------------------------------
+# create public route table, routes and subnets association
+# ----------------------------------------------------------
 # Create public route table
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.vpc.id
@@ -210,11 +210,4 @@ resource "aws_route_table" "tgw" {
   )
   depends_on = [aws_subnet.tgw]
 }
-
-
-
-
-
-
-
 
