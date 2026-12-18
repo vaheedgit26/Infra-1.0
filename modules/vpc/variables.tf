@@ -2,7 +2,11 @@ variable "vpc_cidr" {}
 variable "project" {}
 variable "env" {}
 
-variable "vpc_name" {}
+variable "vpc_name" {
+  description = "Custom VPC name"
+  type        = string
+  default     = null
+}
 
 variable "vpc_count" {
   type = number
