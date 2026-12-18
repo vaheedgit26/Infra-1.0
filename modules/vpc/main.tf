@@ -8,7 +8,7 @@ resource "aws_vpc" "vpc" {
   tags = merge(
     var.common_tags,
     {
-      Name = "${local.resource_name}-vpc-${var.vpc_count}"
+      Name = local.vpc_name
     }
   )
 }
