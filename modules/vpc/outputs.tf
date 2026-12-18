@@ -13,9 +13,9 @@ output "public_subnet_ids"       { value = aws_subnet.public[*].id  }
 output "private_subnet_ids"      { value = aws_subnet.private.*.id  }
 output "database_subnet_ids"     { value = aws_subnet.database.*.id }
 
-output "public_route_table_id"   { value = aws_route_table.public.id   }
-output "private_route_table_id"  { value = aws_route_table.private.id  }
-output "database_route_table_id" { value = aws_route_table.database.id }
+output "public_route_table_id"   { value = aws_route_table.public[0].id   }
+output "private_route_table_id"  { value = aws_route_table.private[0].id  }
+output "database_route_table_id" { value = aws_route_table.database[0].id }
 
 # This returns entire 'internet_gateway' object, if you want only 'id' then use "aws_internet_gateway.internet_gateway.id"
 output "internet_gateway"        { value = aws_internet_gateway.internet_gateway }
