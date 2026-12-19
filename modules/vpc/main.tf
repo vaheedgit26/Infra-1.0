@@ -1,6 +1,7 @@
 # ----------------------------------------------
 # Create Vpc
 # ----------------------------------------------
+
 resource "aws_vpc" "vpc" {
   cidr_block           = var.vpc_cidr
   instance_tenancy     = "default"
@@ -18,6 +19,7 @@ resource "aws_vpc" "vpc" {
 # ------------------------------------------------
 # Create internet gateway and attach it to vpc
 # ------------------------------------------------
+
 resource "aws_internet_gateway" "internet_gateway" {
   vpc_id = aws_vpc.vpc.id
 
@@ -33,6 +35,7 @@ resource "aws_internet_gateway" "internet_gateway" {
 # ----------------------------------------------
 # Create public subnets
 # ----------------------------------------------
+
 resource "aws_subnet" "public" {
   count = var.public_subnet_cidr != null ? length(var.public_subnet_cidr) : 0
   
@@ -54,6 +57,7 @@ resource "aws_subnet" "public" {
 # ----------------------------------------------
 # create private subnets
 # ----------------------------------------------
+
 resource "aws_subnet" "private" {
   count = var.private_subnet_cidr != null ? length(var.private_subnet_cidr) : 0
   
@@ -75,6 +79,7 @@ resource "aws_subnet" "private" {
 # ----------------------------------------------
 # create database subnets
 # ----------------------------------------------
+
 resource "aws_subnet" "database" {
   count = var.database_subnet_cidr != null ? length(var.database_subnet_cidr) : 0
   
@@ -92,9 +97,10 @@ resource "aws_subnet" "database" {
   depends_on = [aws_vpc.vpc]
 }
 
-# ----------------------------------------------
-# create TGW (Transit Gateway) subnets
-# ----------------------------------------------
+# ---------------------------------------------------
+# create TGW (Transit Gateway) attachment subnets
+# ---------------------------------------------------
+
 resource "aws_subnet" "tgw" {
   count = var.tgw_subnet_cidr != null ? length(var.tgw_subnet_cidr) : 0
   
@@ -115,6 +121,7 @@ resource "aws_subnet" "tgw" {
 # ----------------------------------------------------------
 # create public route table, routes and subnets association
 # ----------------------------------------------------------
+
 # Create public route table
 resource "aws_route_table" "public" {
   count = var.public_subnet_cidr != null ? 1 : 0
@@ -155,6 +162,7 @@ resource "aws_route_table_association" "public" {
 # -----------------------------------------------------------
 # create private route table, routes and subnets association 
 # -----------------------------------------------------------
+
 # Create private route table
 resource "aws_route_table" "private" {
   count = var.private_subnet_cidr != null ? 1 : 0
@@ -181,6 +189,8 @@ resource "aws_route_table_association" "private" {
 # ----------------------------------------------
 # create database route table 
 # ----------------------------------------------
+
+# Create database route table
 resource "aws_route_table" "database" {
   count = var.database_subnet_cidr != null ? 1 : 0
 
@@ -206,6 +216,8 @@ resource "aws_route_table_association" "database" {
 # ----------------------------------------------
 # create TGW (Transit Gateway) route table 
 # ----------------------------------------------
+
+# Create transit gateway route table
 resource "aws_route_table" "tgw" {
   count = var.tgw_subnet_cidr != null ? 1 : 0
   vpc_id = aws_vpc.vpc.id
@@ -213,7 +225,7 @@ resource "aws_route_table" "tgw" {
   tags = merge(
     var.common_tags,
     {
-      Name = "${local.resource_name}-tgw-RT"
+      Name = "${local.resource_name}-${local.vpc_name}-tgw-RT"
     }
   )
   depends_on = [aws_subnet.tgw]
