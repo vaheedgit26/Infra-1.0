@@ -21,6 +21,7 @@ resource "aws_vpc" "vpc" {
 # ------------------------------------------------
 
 resource "aws_internet_gateway" "internet_gateway" {
+  count = length(aws_subnet.public) > 0 ? 1 : 0
   vpc_id = aws_vpc.vpc.id
 
   tags = merge(
