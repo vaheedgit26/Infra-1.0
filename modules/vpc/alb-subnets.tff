@@ -1,0 +1,51 @@
+variable "internal_subnet_count" {
+  type    = number
+  default = 0
+
+  validation {
+    condition = (
+      var.internal_subnet_count == 0 ||
+      (
+        var.internal_subnet_count == var.azs_count &&
+        var.internal_subnet_count <= var.max_azs
+      )
+    )
+    error_message = "internal_subnet_count must be 0 or equal to azs_count."
+  }
+}
+
+variable "internal_subnet_cidr" {
+  type    = list(string)
+  default = null
+
+  validation {
+    condition = (
+      var.internal_subnet_cidr == null ||
+      (
+        length(var.internal_subnet_cidr) == var.internal_subnet_count &&
+        length(var.internal_subnet_cidr) <= var.max_azs
+      )
+    )
+    error_message = "internal_subnet_cidr must match internal_subnet_count."
+  }
+}
+
+# ----------------------------------------------
+# Create internal ALB subnets
+# ----------------------------------------------
+
+resource "aws_subnet" "internal" {
+  count = var.internal_subnet_cidr != null ? length(var.internal_subnet_cidr) : 0
+
+  vpc_id                  = aws_vpc.vpc.id
+  cidr_block              = var.internal_subnet_cidr[count.index]
+  availability_zone       = local.azs[count.index]
+  map_public_ip_on_launch = false
+
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${local.resource_name}-internal-subnet-${local.azs[count.index]}"
+    }
+  )
+}
