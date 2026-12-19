@@ -42,7 +42,7 @@ resource "aws_route" "tgw" {
 
   route_table_id         = aws_route_table.tgw[0].id
   destination_cidr_block = "0.0.0.0/0"
-  gateway_id             = var.internet_gateway.id
+  gateway_id             = var.internet_gateway_id
 
   depends_on = [aws_route_table.public]
 }
