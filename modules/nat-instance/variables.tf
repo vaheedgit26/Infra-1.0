@@ -1,14 +1,15 @@
 ################  NAT Instance variables  ####################################
 variable "vpc_id" {}
-variable "public_subnet_cidr" { type = list(any) }
-variable "private_subnet_cidr" { type = list }
-# variable "private_subnet_ids" { type = list }
+variable "public_subnet_cidr"   { type = list(any) }
+variable "private_subnet_cidr"  { type = list      }
+# variable "private_subnet_ids" { type = list      }
 
-variable private_route_table_id { type = string }
-variable database_route_table_id { type = string }
+variable private_route_table_id  { default = null }
+variable database_route_table_id { default = null }
+variable tgw_route_table_id      { default = null }
 # variable nat_primary_network_interface_id { type = string }
 
-variable "is_nat_instance" { default = true }
+variable "is_nat_instance" { default = true  }
 variable "is_eip_required" { default = false }
 
 # For nat user data VPC_CIDR purpose
