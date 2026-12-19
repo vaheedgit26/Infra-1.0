@@ -2,7 +2,6 @@ variable "project" {}
 varibale "env" {}
 variable "vpc_id" {}
 variable "vpc_name" {}
-variable "tgw_subnet_cidr" {}
 variable "internet_gateway_id" {}
 variable "primary_network_interface_id" {}
 
