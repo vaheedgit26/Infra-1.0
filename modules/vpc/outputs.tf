@@ -22,7 +22,7 @@ output "database_route_table_id" { value = length(aws_route_table.database) > 0 
 # This returns entire 'internet_gateway' object, if you want only 'id' then use "aws_internet_gateway.internet_gateway.id"
 # output "internet_gateway"        { value = aws_internet_gateway.internet_gateway }
 
-output "internet_gateway_id"     { value = aws_internet_gateway.internet_gateway[0].id }
+output "internet_gateway_id"     { value = length(aws_internet_gateway.internet_gateway) > 0 ? aws_internet_gateway.internet_gateway[0].id : null }
 
 output "eks_cluster_name" {
   value = var.eks_cluster_name != null ? var.eks_cluster_name : "Normal VPC, It does not have EKS cluster name"
