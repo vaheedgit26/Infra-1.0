@@ -97,27 +97,6 @@ resource "aws_subnet" "database" {
   depends_on = [aws_vpc.vpc]
 }
 
-# ---------------------------------------------------
-# create TGW (Transit Gateway) attachment subnets
-# ---------------------------------------------------
-
-resource "aws_subnet" "tgw" {
-  count = var.tgw_subnet_cidr != null ? length(var.tgw_subnet_cidr) : 0
-  
-  vpc_id                  = aws_vpc.vpc.id
-  cidr_block              = var.tgw_subnet_cidr[count.index]
-  availability_zone       = local.azs[count.index]
-  map_public_ip_on_launch = false
-
-  tags = merge(
-    var.common_tags,
-    {
-      Name = "${local.resource_name}-tgw-subnet-${local.azs[count.index]}"
-    }
-  )
-  depends_on = [aws_vpc.vpc]
-}
-
 # ----------------------------------------------------------
 # create public route table, routes and subnets association
 # ----------------------------------------------------------
@@ -212,22 +191,3 @@ resource "aws_route_table_association" "database" {
   subnet_id      = aws_subnet.database[count.index].id    
   route_table_id = aws_route_table.database[0].id
 }
-
-# ----------------------------------------------
-# create TGW (Transit Gateway) route table 
-# ----------------------------------------------
-
-# Create transit gateway route table
-resource "aws_route_table" "tgw" {
-  count = var.tgw_subnet_cidr != null ? 1 : 0
-  vpc_id = aws_vpc.vpc.id
-
-  tags = merge(
-    var.common_tags,
-    {
-      Name = "${local.resource_name}-${local.vpc_name}-tgw-RT"
-    }
-  )
-  depends_on = [aws_subnet.tgw]
-}
-
