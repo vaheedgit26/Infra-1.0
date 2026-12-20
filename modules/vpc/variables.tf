@@ -114,6 +114,26 @@ variable "tgw_subnet_count" {
   }
 }
 
+variable "alb_public_subnet_count" {
+  type = number
+  default = 0
+
+  validation {
+    condition     = (var.alb_public_subnet_count == 0) || ((var.alb_public_subnet_count > 0 ) && (var.alb_public_subnet_count == var.azs_count) && (var.alb_public_subnet_count <= var.max_azs))
+    error_message = "Please provide alb_public_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
+  }
+}
+
+variable "alb_private_subnet_count" {
+  type = number
+  default = 0
+
+  validation {
+    condition     = (var.alb_private_subnet_count == 0) || ((var.alb_private_subnet_count > 0 ) && (var.alb_private_subnet_count == var.azs_count) && (var.alb_private_subnet_count <= var.max_azs))
+    error_message = "Please provide alb_private_subnet_count min:1 max:3 and matches the number of availability zones (var.azs_count)."
+  }
+}
+# ============================================================================================================================================ #
 variable "public_subnet_cidr" {
   type = list(string)
   default = null
@@ -157,5 +177,25 @@ variable "tgw_subnet_cidr" {
   validation {
     condition     = var.tgw_subnet_cidr == null || (length(var.tgw_subnet_cidr) > 0 && length(var.tgw_subnet_cidr) == var.tgw_subnet_count && length(var.tgw_subnet_cidr) <= var.max_azs)
     error_message = "Please provide tgw_subnet_cidr min:1 max:3 and matches the number of TGW subnets (var.tgw_subnet_count)."
+  }
+}
+
+variable "alb_public_subnet_cidr" {
+  type = list(string)
+  default = null
+
+  validation {
+    condition     = var.alb_public_subnet_cidr == null || (length(var.alb_public_subnet_cidr) > 0 && length(var.alb_public_subnet_cidr) == var.alb_public_subnet_count && length(var.alb_public_subnet_cidr) <= var.max_azs)
+    error_message = "Please provide alb_public_subnet_cidr min:1 max:3 and matches the number of alb public subnets (var.alb_private_subnet_count)."
+  }
+}
+
+variable "alb_private_subnet_cidr" {
+  type = list(string)
+  default = null
+
+  validation {
+    condition     = var.alb_private_subnet_cidr == null || (length(var.alb_private_subnet_cidr) > 0 && length(var.alb_private_subnet_cidr) == var.alb_private_subnet_count && length(var.alb_private_subnet_cidr) <= var.max_azs)
+    error_message = "Please provide alb_private_subnet_cidr min:1 max:3 and matches the number of alb private subnets (var.alb_private_subnet_count)."
   }
 }
