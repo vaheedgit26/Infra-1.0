@@ -7,7 +7,7 @@ resource "aws_subnet" "alb" {
   count = var.alb_subnet_count
 
   vpc_id                  = aws_vpc.vpc.id
-  cidr_block              = var.private_subnet_cidr[count.index]
+  cidr_block              = var.alb_subnet_cidr[count.index]
   availability_zone       = local.azs[count.index]
   map_public_ip_on_launch = false
 
