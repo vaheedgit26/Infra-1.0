@@ -3,7 +3,7 @@
 # ----------------------------------------------
 
 resource "aws_subnet" "tgw" {
-  count = var.tgw_subnet_cidr != null ? length(var.tgw_subnet_cidr) : 0
+  count = var.tgw_subnet_cidr != null && length(var.tgw_subnet_cidr) > 0 ?  length(var.tgw_subnet_cidr) : 0
   
   vpc_id                  = aws_vpc.vpc.id
   cidr_block              = var.tgw_subnet_cidr[count.index]
@@ -21,7 +21,7 @@ resource "aws_subnet" "tgw" {
 }
 
 # ----------------------------------------------------------
-# create tgw route table, routes and subnets association
+# Create tgw route table, routes and subnets association
 # ----------------------------------------------------------
 
 # Create tgw route table
@@ -44,7 +44,7 @@ resource "aws_route" "tgw" {
 
   route_table_id         = aws_route_table.tgw[0].id
   destination_cidr_block = "0.0.0.0/0"
-  gateway_id             = aws_internet_gateway.internet_gateway.id
+  gateway_id             = aws_internet_gateway.internet_gateway[0].id
 
   depends_on = [aws_route_table.public]
 }
