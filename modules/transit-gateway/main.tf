@@ -3,7 +3,7 @@
 # --------------------------------------------------
 
 resource "aws_subnet" "tgw" {
-  count = length(var.tgw_subnet_cidr)
+  count = var.tgw_subnet_count              # length(var.tgw_subnet_cidr)
 
   vpc_id            = var.vpc_id
   cidr_block        = var.tgw_subnet_cidr[count.index]
@@ -24,7 +24,8 @@ resource "aws_subnet" "tgw" {
 # --------------------------------------------------
 
 resource "aws_route_table" "tgw" {
-  count = length(var.tgw_subnet_cidr) > 0 ? 1 : 0
+  # count = length(var.tgw_subnet_cidr) > 0 ? 1 : 0
+  count = length(aws_subnet.tgw) > 0 ? 1 : 0
 
   vpc_id = var.vpc_id
 
@@ -41,7 +42,7 @@ resource "aws_route_table" "tgw" {
 # --------------------------------------------------
 
 resource "aws_route_table_association" "tgw" {
-  count = length(var.tgw_subnet_cidr)
+  count = length(aws_subnet.tgw)          # length(var.tgw_subnet_cidr)
 
   subnet_id = aws_subnet.tgw[count.index].id
   route_table_id = aws_route_table.tgw[0].id
@@ -52,7 +53,8 @@ resource "aws_route_table_association" "tgw" {
 # --------------------------------------------------
 
 resource "aws_route" "tgw_to_nat" {
-  count = length(var.tgw_subnet_cidr) > 0 ? 1 : 0
+  # count = length(var.tgw_subnet_cidr) > 0 ? 1 : 0
+  count = length(aws_subnet.tgw) > 0 ? 1 : 0
 
   route_table_id = aws_route_table.tgw[0].id
   destination_cidr_block = "0.0.0.0/0"
