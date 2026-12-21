@@ -91,6 +91,7 @@ variable "database_subnet_count" {
   validation {
     condition     = (var.database_subnet_count == 0) || ((var.database_subnet_count > 0 ) && (var.database_subnet_count == var.azs_count) && (var.database_subnet_count <= var.max_azs))
     error_message = "database_subnet_count must be 0 or equal to azs_count."
+  }
 }
 
 variable "tgw_subnet_count" {
