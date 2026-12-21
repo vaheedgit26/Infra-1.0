@@ -11,6 +11,11 @@ variable "availability_zones" {
   default = null
 }
 
+variable "tgw_subnet_count" {
+  type = number
+  default = 0 
+}
+
 variable "tgw_subnet_cidr" { 
   type = list(string) 
   default = null
