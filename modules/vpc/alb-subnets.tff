@@ -1,76 +1,43 @@
-variable "internal_subnet_count" {
-  type    = number
-  default = 0
-
-  validation {
-    condition = (
-      var.internal_subnet_count == 0 ||
-      (
-        var.internal_subnet_count == var.azs_count &&
-        var.internal_subnet_count <= var.max_azs
-      )
-    )
-    error_message = "internal_subnet_count must be 0 or equal to azs_count."
-  }
-}
-
-variable "internal_subnet_cidr" {
-  type    = list(string)
-  default = null
-
-  validation {
-    condition = (
-      var.internal_subnet_cidr == null ||
-      (
-        length(var.internal_subnet_cidr) == var.internal_subnet_count &&
-        length(var.internal_subnet_cidr) <= var.max_azs
-      )
-    )
-    error_message = "internal_subnet_cidr must match internal_subnet_count."
-  }
-}
-
 # ----------------------------------------------
-# Create internal ALB subnets
+# Create private ALB subnets
 # ----------------------------------------------
 
-resource "aws_subnet" "internal" {
-  count = var.internal_subnet_cidr != null ? length(var.internal_subnet_cidr) : 0
+resource "aws_subnet" "private_alb" {
+  count = var.private_subnet_cidr != null ? length(var.private_subnet_cidr) : 0
 
   vpc_id                  = aws_vpc.vpc.id
-  cidr_block              = var.internal_subnet_cidr[count.index]
+  cidr_block              = var.private_subnet_cidr[count.index]
   availability_zone       = local.azs[count.index]
   map_public_ip_on_launch = false
 
   tags = merge(
     var.common_tags,
     {
-      Name = "${local.resource_name}-internal-subnet-${local.azs[count.index]}"
+      Name = "${local.resource_name}-private-alb-subnet-${local.azs[count.index]}"
     }
   )
 }
 
+# --------------------------------------------------
+# Private ALB route table and subnet association
+# --------------------------------------------------
 
-# ----------------------------------------------
-# Internal ALB route table
-# ----------------------------------------------
-
-resource "aws_route_table" "internal" {
-  count = length(aws_subnet.internal) > 0 ? 1 : 0
+resource "aws_route_table" "private_alb" {
+  count = length(aws_subnet.private_alb) > 0 ? 1 : 0
 
   vpc_id = aws_vpc.vpc.id
 
   tags = merge(
     var.common_tags,
     {
-      Name = "${local.resource_name}-internal-RT"
+      Name = "${local.resource_name}-private-alb-RT"
     }
   )
 }
 
-resource "aws_route_table_association" "internal" {
-  count = length(aws_subnet.internal)
+resource "aws_route_table_association" "private_alb" {
+  count = length(aws_route_table) > 0 ? 1 : 0         # length(aws_subnet.private_alb)
 
-  subnet_id      = aws_subnet.internal[count.index].id
-  route_table_id = aws_route_table.internal[0].id
+  subnet_id      = aws_subnet.private_alb[count.index].id
+  route_table_id = aws_route_table.private_alb[0].id
 }
