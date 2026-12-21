@@ -38,17 +38,6 @@ resource "aws_route_table" "tgw" {
 }
 
 # --------------------------------------------------
-# Associate TGW subnets with VPC route table
-# --------------------------------------------------
-
-resource "aws_route_table_association" "tgw" {
-  count = length(aws_subnet.tgw)          # length(var.tgw_subnet_cidr)
-
-  subnet_id = aws_subnet.tgw[count.index].id
-  route_table_id = aws_route_table.tgw[0].id
-}
-
-# --------------------------------------------------
 # Route internet traffic to NAT Instance ENI
 # --------------------------------------------------
 
@@ -59,6 +48,17 @@ resource "aws_route" "tgw_to_nat" {
   route_table_id = aws_route_table.tgw[0].id
   destination_cidr_block = "0.0.0.0/0"
   network_interface_id = var.primary_network_interface_id
+}
+
+# --------------------------------------------------
+# Associate TGW subnets with VPC route table
+# --------------------------------------------------
+
+resource "aws_route_table_association" "tgw" {
+  count = length(aws_subnet.tgw)          # length(var.tgw_subnet_cidr)
+
+  subnet_id = aws_subnet.tgw[count.index].id
+  route_table_id = aws_route_table.tgw[0].id
 }
 
 
