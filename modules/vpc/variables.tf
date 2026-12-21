@@ -123,6 +123,16 @@ variable "alb_private_subnet_count" {
     error_message = "alb_private_subnet_count must be 0 or equal to azs_count."
   }
 }
+
+variable "alb_subnet_count" {
+  type = number
+  default = 0
+
+  validation {
+    condition     = (var.alb_subnet_count == 0) || ((var.alb_subnet_count > 0 ) && (var.alb_subnet_count == var.azs_count) && (var.alb_subnet_count <= var.max_azs))
+    error_message = "alb_subnet_count must be 0 or equal to azs_count."
+  }
+}
 # ============================================================================================================================================ #
 variable "public_subnet_cidr" {
   type = list(string)
@@ -183,3 +193,14 @@ variable "alb_private_subnet_cidr" {
     error_message = "alb_private_subnet_cidr must match alb_private_subnet_count"
   }
 }
+
+variable "alb_subnet_cidr" {
+  type = list(string)
+  default = null
+
+  validation {
+    condition     = var.alb_subnet_cidr == null || (length(var.alb_subnet_cidr) == var.alb_subnet_count && length(var.alb_subnet_cidr) <= var.max_azs)
+    error_message = "alb_subnet_cidr must match alb_subnet_count"
+  }
+}
+
