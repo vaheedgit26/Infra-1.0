@@ -29,7 +29,9 @@ variable "map_public_ip_on_launch" {
   default = true
 }
 
-# EKS related
+# -------------------------------------------------------
+# EKS related variables
+# -------------------------------------------------------
 variable "eks_cluster_name" {
   type = string
   default = null
@@ -45,9 +47,9 @@ variable "eks_vpc_private_subnet_tags" {
   default = {}
 }
 
-####################################################################
-#####               Variable Validations                       #####
-####################################################################
+# ------------------------------------------------------------------ 
+#              Variable Validations                             
+# ------------------------------------------------------------------ 
 variable "max_azs" { 
   type = number
   default = 3
