@@ -159,7 +159,7 @@ variable "tgw_subnet_cidr" {
   default = null
 
   validation {
-    condition     = var.tgw_subnet_cidr == null || length(var.tgw_subnet_cidr) == var.tgw_subnet_count && length(var.tgw_subnet_cidr) <= var.max_azs)
+    condition     = var.tgw_subnet_cidr == null || length(var.tgw_subnet_cidr) == var.tgw_subnet_count && length(var.tgw_subnet_cidr) <= var.max_azs
     error_message = "tgw_subnet_cidr must match tgw_subnet_count"
   }
 }
