@@ -23,18 +23,18 @@ resource "aws_subnet" "alb" {
 # Private ALB route table and subnets association
 # --------------------------------------------------
 
-# resource "aws_route_table" "alb" {
-#   count = length(aws_subnet.alb) > 0 ? 1 : 0
+resource "aws_route_table" "alb" {
+  count = length(aws_subnet.alb) > 0 ? 1 : 0
 
-#   vpc_id = aws_vpc.vpc.id
+  vpc_id = aws_vpc.vpc.id
 
-#   tags = merge(
-#     var.common_tags,
-#     {
-#       Name = "${local.resource_name}-alb-RT"
-#     }
-#   )
-# }
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${local.resource_name}-alb-RT"
+    }
+  )
+}
 
 resource "aws_route_table_association" "private_alb" {
   count = length(aws_subnet.alb)
