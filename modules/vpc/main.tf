@@ -60,7 +60,7 @@ resource "aws_subnet" "public" {
 # ----------------------------------------------
 
 resource "aws_subnet" "private" {
-  count = private_subnet_count
+  count = var.private_subnet_count
   
   vpc_id                  = aws_vpc.vpc.id
   cidr_block              = var.private_subnet_cidr[count.index]
@@ -82,7 +82,7 @@ resource "aws_subnet" "private" {
 # ----------------------------------------------
 
 resource "aws_subnet" "database" {
-  count = database_subnet_count
+  count = var.database_subnet_count
   
   vpc_id                  = aws_vpc.vpc.id
   cidr_block              = var.database_subnet_cidr[count.index]
@@ -118,7 +118,7 @@ resource "aws_route_table" "public" {
 
 # add public route seperately
 resource "aws_route" "public" {
-  count = length(aws_route_table) > 0 ? 1 : 0
+  count = length(aws_route_table.public) > 0 ? 1 : 0
 
   route_table_id         = aws_route_table.public[0].id
   destination_cidr_block = "0.0.0.0/0"
