@@ -1,5 +1,5 @@
 variable "project" {}
-varibale "env" {}
+variable "env" {}
 variable "vpc_id" {}
 variable "vpc_name" {}
 
