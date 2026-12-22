@@ -14,41 +14,50 @@ EOF
 sysctl --system
 
 IFACE=$(ip -o -4 route show to default | awk '{print $5}')
-SOURCE_CIDR="${source_cidr}"
 
-# Disable reverse-path filtering on the actual network interface.
+# Source VPC CIDRs allowed to use NAT
+SOURCE_CIDRS=(
+  "10.101.0.0/16"
+  "10.102.0.0/16"
+)
+
 sysctl -w "net.ipv4.conf.${IFACE}.rp_filter=0"
 
 echo "Using interface: $IFACE"
-echo "Using source CIDR: $SOURCE_CIDR"
 
-# This is a dedicated NAT instance, so clear existing rules.
 iptables -F
 iptables -t nat -F
 iptables -t mangle -F
 iptables -X
 
-# Masquerade EKS-originated traffic when it leaves towards the internet.
-iptables -t nat -A POSTROUTING \
-  -s "$SOURCE_CIDR" \
-  -o "$IFACE" \
-  -j MASQUERADE
+# Enable NAT and forwarding for each source VPC
+for CIDR in "${SOURCE_CIDRS[@]}"; do
 
-# Allow forwarded outbound traffic from EKS.
-iptables -A FORWARD \
-  -s "$SOURCE_CIDR" \
-  -o "$IFACE" \
-  -j ACCEPT
+  echo "Configuring NAT for $CIDR"
 
-# Allow established return traffic back towards EKS.
-iptables -A FORWARD \
-  -d "$SOURCE_CIDR" \
-  -i "$IFACE" \
-  -m conntrack \
-  --ctstate RELATED,ESTABLISHED \
-  -j ACCEPT
+  # Source NAT
+  iptables -t nat -A POSTROUTING \
+    -s "$CIDR" \
+    -o "$IFACE" \
+    -j MASQUERADE
 
-# Persist rules across instance restarts.
+  # Allow outbound forwarded traffic
+  iptables -A FORWARD \
+    -s "$CIDR" \
+    -o "$IFACE" \
+    -j ACCEPT
+
+  # Allow established return traffic
+  iptables -A FORWARD \
+    -d "$CIDR" \
+    -i "$IFACE" \
+    -m conntrack \
+    --ctstate RELATED,ESTABLISHED \
+    -j ACCEPT
+
+done
+
+# Persist rules
 systemctl enable iptables.service
 iptables-save > /etc/sysconfig/iptables
 systemctl restart iptables.service
