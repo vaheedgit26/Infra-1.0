@@ -44,7 +44,7 @@ resource "aws_security_group_rule" "vpc-to-nat" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = [var.source_cidr]      # [var.vpc_cidr]
+  cidr_blocks       = var.source_cidrs       # [var.vpc_cidr]
   security_group_id = module.nat_sg.sg_id    # aws_security_group.sg_nat_instance.id
 }
 
