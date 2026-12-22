@@ -1,8 +1,8 @@
-How routing works:
--------------------
-Think of it as two stages:
- 1. VPC route table: Decides whether traffic should leave the VPC through the Transit Gateway.
- 2. TGW route table: Decides which VPC attachment should receive that traffic.
+# How routing works:
+# -------------------
+# Think of it as two stages:
+#  1. VPC route table: Decides whether traffic should leave the VPC through the Transit Gateway.
+#  2. TGW route table: Decides which VPC attachment should receive that traffic.
 
 # ==================================================
 # PUBLIC / EGRESS VPC ROUTES
