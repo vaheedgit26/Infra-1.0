@@ -37,7 +37,7 @@ variable "common_tags" {
 # already declared above variables for other purpose
 
 variable "remote_ip_to_connect_nat_instance" {}
-variable "vpc_cidr" {}
+variable "vpc_cidr" { default = null }
 variable "source_cidr" {}
 
 #############  EC2-MODULE related variables   #################################
