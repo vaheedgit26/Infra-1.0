@@ -1,7 +1,6 @@
 # --------------------------------------------------
 # Create TGW attachment subnets
 # --------------------------------------------------
-
 resource "aws_subnet" "tgw" {
   count = var.tgw_subnet_count
 
@@ -19,11 +18,9 @@ resource "aws_subnet" "tgw" {
   )
 }
 
-
 # --------------------------------------------------
 # TGW attachment subnet VPC route table
 # --------------------------------------------------
-
 resource "aws_route_table" "tgw" {
   count = var.tgw_subnet_count > 0 ? 1 : 0
 
@@ -37,11 +34,9 @@ resource "aws_route_table" "tgw" {
   )
 }
 
-
 # --------------------------------------------------
 # Associate TGW subnets with VPC route table
 # --------------------------------------------------
-
 resource "aws_route_table_association" "tgw" {
   count = length(aws_subnet.tgw)
 
