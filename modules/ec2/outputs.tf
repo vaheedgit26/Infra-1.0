@@ -11,6 +11,11 @@ output "network" {
   }
 }
 
+output "eip_public_ip" {
+  description = "Elastic IP associated with the instance."
+  value       = try(aws_eip.nat[0].public_ip, null)
+}
+
 output "security_group_ids" {
   value = aws_instance.ec2_instance.vpc_security_group_ids
 }
