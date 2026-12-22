@@ -15,7 +15,8 @@ variable "vpc_name" {
 }
 
 variable "availability_zones" {
-  type = list(string)
+  type    = list(string)
+  default = []
 
   validation {
     condition     = length(var.availability_zones) >= var.tgw_subnet_count
