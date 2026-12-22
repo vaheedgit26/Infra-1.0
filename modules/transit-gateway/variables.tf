@@ -1,7 +1,7 @@
 variable "project" {}
 variable "env" {}
 variable "vpc_id" {}
-# variable "vpc_name" {}
+variable "vpc_name" {}
 
 variable "nat_gateway_id"               { default = null }
 variable "primary_network_interface_id" { default = null }
