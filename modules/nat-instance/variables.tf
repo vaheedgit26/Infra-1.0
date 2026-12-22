@@ -12,6 +12,11 @@ variable tgw_route_table_id      { default = null }
 variable "is_nat_instance" { default = true }
 variable "is_eip_required" { default = true }
 
+variable "source_cidrs" {
+  type = list(string)
+  default = []
+}
+
 # For nat user data VPC_CIDR purpose
 #variable "vpc_cidr" {
 #  type    = string
@@ -38,7 +43,6 @@ variable "common_tags" {
 
 variable "remote_ip_to_connect_nat_instance" {}
 variable "vpc_cidr" { default = null }
-variable "source_cidr" {}
 
 #############  EC2-MODULE related variables   #################################
 # variable "project" {}
