@@ -1,9 +1,9 @@
 # ----------------------------------------------------------------------
-# Associate Egress VPC attachment with Egress TGW Route Table
+# Associate Public VPC attachment with Egress TGW Route Table
 # ----------------------------------------------------------------------
-resource "aws_ec2_transit_gateway_route_table_association" "egress" {
-  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.egress.id
-  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.egress.id
+resource "aws_ec2_transit_gateway_route_table_association" "public" {
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.public.id
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.public.id
 }
 
 # ----------------------------------------------------------------------
