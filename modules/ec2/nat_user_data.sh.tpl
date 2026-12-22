@@ -16,7 +16,7 @@ sysctl --system
 IFACE=$(ip -o -4 route show to default | awk '{print $5}')
 
 # Source VPC CIDRs allowed to use NAT
-SOURCE_CIDRS=("10.101.0.0/16")
+SOURCE_CIDRS="${jsonencode(source_cidrs)}"    # ("10.101.0.0/16")
 
 # SOURCE_CIDRS=(
 #   "10.101.0.0/16"
