@@ -7,3 +7,12 @@ resource "aws_route" "tgw_to_nat_route" {
   destination_cidr_block = "0.0.0.0/0"
   network_interface_id   =  module.ec2.primary_network_interface_id       # aws_instance.nat_instance.primary_network_interface_id
 }
+
+
+# ---------------------------------------------------------------------
+# resource "aws_route" "tgw_to_nat" {
+#   route_table_id         = aws_route_table.tgw.id
+#   destination_cidr_block = "0.0.0.0/0"
+#   nat_gateway_id         = aws_nat_gateway.main.id
+# }
+# ---------------------------------------------------------------------
