@@ -1,7 +1,7 @@
 # --------------------------------------------------
-# Egress VPC TGW Route Table
+# Public VPC TGW Route Table
 # --------------------------------------------------
-resource "aws_ec2_transit_gateway_route_table" "egress" {
+resource "aws_ec2_transit_gateway_route_table" "public" {
 
   transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
 
