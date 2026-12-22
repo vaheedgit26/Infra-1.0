@@ -43,7 +43,7 @@ resource "aws_route_table" "tgw" {
 
 resource "aws_route" "tgw_to_nat" {
   # count = length(var.tgw_subnet_cidr) > 0 ? 1 : 0
-  count = length(aws_subnet.tgw) > 0 ? 1 : 0
+  count = length(aws_subnet.tgw) && var.primary_network_interface_id !=null ? 1 : 0
 
   route_table_id = aws_route_table.tgw[0].id
   destination_cidr_block = "0.0.0.0/0"
