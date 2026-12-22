@@ -29,7 +29,7 @@ module "database_sg" {
 }
 
 # NAT Instance Security group rule to allow SSH from remote ip
-resource "aws_security_group_rule" "remote_connect" {
+resource "aws_security_group_rule" "ssh_to_nat" {
   type              = "ingress"
   from_port         = 22
   to_port           = 22
@@ -39,7 +39,7 @@ resource "aws_security_group_rule" "remote_connect" {
 }
 
 # NAT Instance security group rule to allow all traffic from within the VPC
-resource "aws_security_group_rule" "vpc-inbound" {
+resource "aws_security_group_rule" "vpc-to-nat" {
   type              = "ingress"
   from_port         = 0
   to_port           = 0
