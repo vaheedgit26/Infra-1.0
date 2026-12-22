@@ -5,6 +5,7 @@ echo "==== NAT INSTANCE SETUP START ===="
 
 dnf install -y iptables-services
 
+# Enable IPv4 forwarding and disable reverse path filtering
 cat <<EOF > /etc/sysctl.d/99-nat.conf
 net.ipv4.ip_forward = 1
 net.ipv4.conf.all.rp_filter = 0
@@ -13,27 +14,26 @@ EOF
 
 sysctl --system
 
+# Identify the outbound network interface
 IFACE=$(ip -o -4 route show to default | awk '{print $5}')
 
 # Source VPC CIDRs allowed to use NAT
-SOURCE_CIDRS=${jsonencode(source_cidrs)}    # ("10.101.0.0/16")
+# Terraform generates the CIDR list; Bash receives a native array.
+SOURCE_CIDRS=( ${join(" ", source_cidrs)} )
 
-# SOURCE_CIDRS=(
-#   "10.101.0.0/16"
-#   "10.102.0.0/16"
-# )
-
-sysctl -w "net.ipv4.conf.${IFACE}.rp_filter=0"
+sysctl -w "net.ipv4.conf.$${IFACE}.rp_filter=0"
 
 echo "Using interface: $IFACE"
+echo "Source CIDRs: $${SOURCE_CIDRS[*]}"
 
+# Clear existing rules (dedicated NAT instance)
 iptables -F
 iptables -t nat -F
 iptables -t mangle -F
 iptables -X
 
-# Enable NAT and forwarding for each source VPC
-for CIDR in "${SOURCE_CIDRS[@]}"; do
+# Configure NAT and forwarding for each source VPC
+for CIDR in "$${SOURCE_CIDRS[@]}"; do
 
   echo "Configuring NAT for $CIDR"
 
@@ -43,13 +43,13 @@ for CIDR in "${SOURCE_CIDRS[@]}"; do
     -o "$IFACE" \
     -j MASQUERADE
 
-  # Allow outbound forwarded traffic
+  # Allow outbound forwarding
   iptables -A FORWARD \
     -s "$CIDR" \
     -o "$IFACE" \
     -j ACCEPT
 
-  # Allow established return traffic
+  # Allow return traffic
   iptables -A FORWARD \
     -d "$CIDR" \
     -i "$IFACE" \
@@ -59,10 +59,11 @@ for CIDR in "${SOURCE_CIDRS[@]}"; do
 
 done
 
-# Persist rules
+# Persist firewall rules
 systemctl enable iptables.service
-# service iptables save || iptables-save > /etc/sysconfig/iptables
+
 iptables-save > /etc/sysconfig/iptables
+
 systemctl restart iptables.service
 
 echo "==== NAT INSTANCE SETUP COMPLETE ===="
