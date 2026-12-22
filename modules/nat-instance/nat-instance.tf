@@ -8,8 +8,8 @@ module "ec2" {
   sg_ids                      = [module.nat_sg.sg_id]
   subnet_id                   = var.public_subnet_ID_to_launch_nat_instance  # "subnet-088e8443a70102e2a" #1a
   associate_public_ip_address = true
-  is_nat_instance             = var.is_nat_instance  # creates NAT instance if true
-  is_eip_required             = var.is_eip_required
+  is_nat_instance             = true       # var.is_nat_instance  # creates NAT instance if true
+  is_eip_required             = true       # var.is_eip_required
   root_volume_size            = var.root_volume_size
   # user_data                 = file("${path.module}/nat_user_data.sh")
 
