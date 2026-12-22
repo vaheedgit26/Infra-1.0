@@ -25,7 +25,7 @@ variable "is_nat_instance" {
   default = false 
 }
 
-variable "vpc_cidr" {
+variable "source_cidr" {
   type = string
   default = null
 }
