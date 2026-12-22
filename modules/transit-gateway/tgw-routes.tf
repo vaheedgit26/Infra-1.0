@@ -44,3 +44,10 @@ resource "aws_ec2_transit_gateway_route" "database_to_eks" {
   transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.database.id
   transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.eks.id
 }
+
+# Database VPC -> PUBLIC VPC
+resource "aws_ec2_transit_gateway_route" "database_to_egress" {
+  destination_cidr_block = "10.10.0.0/16"
+  transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.database.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.public.id
+}
