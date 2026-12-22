@@ -25,9 +25,9 @@ variable "is_nat_instance" {
   default = false 
 }
 
-variable "source_cidr" {
-  type = string
-  default = null
+variable "source_cidrs" {
+  type = list(string)
+  default = []
 }
 
 variable "root_volume_size" {
