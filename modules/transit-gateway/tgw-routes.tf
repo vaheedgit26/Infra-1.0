@@ -1,5 +1,5 @@
 # ==================================================
-# EGRESS VPC TGW ROUTE TABLE
+# PUBLIC VPC TGW ROUTE TABLE
 # ==================================================
 
 # Public VPC -> EKS VPC
