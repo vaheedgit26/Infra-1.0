@@ -9,8 +9,8 @@ variable database_route_table_id { default = null }
 variable tgw_route_table_id      { default = null }
 # variable nat_primary_network_interface_id { type = string }
 
-variable "is_nat_instance" { default = true  }
-variable "is_eip_required" { default = false }
+variable "is_nat_instance" { default = true }
+variable "is_eip_required" { default = true }
 
 # For nat user data VPC_CIDR purpose
 #variable "vpc_cidr" {
