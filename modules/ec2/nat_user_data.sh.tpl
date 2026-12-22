@@ -18,22 +18,22 @@ sysctl --system
 
 IFACE=$(ip -o -4 route show to default | awk '{print $5}')
 
-VPC_CIDR="${vpc_cidr}"
+SOURCE_CIDR="${source_cidr}"
 
 echo "Using interface: $IFACE"
-echo "Using VPC CIDR: $VPC_CIDR"
+echo "Using SOURCE CIDR: $SOURCE_CIDR"
 
 iptables -F
 iptables -t nat -F
 iptables -t mangle -F
 iptables -X
 
-echo "Applying NAT rule for $VPC_CIDR via $IFACE"
+echo "Applying NAT rule for $SOURCE_CIDR via $IFACE"
 
-iptables -t nat -A POSTROUTING -s $VPC_CIDR -o $IFACE -j MASQUERADE
+iptables -t nat -A POSTROUTING -s $SOURCE_CIDR -o $IFACE -j MASQUERADE
 
-iptables -A FORWARD -s $VPC_CIDR -o $IFACE -j ACCEPT
-iptables -A FORWARD -d $VPC_CIDR -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -s $SOURCE_CIDR -o $IFACE -j ACCEPT
+iptables -A FORWARD -d $SOURCE_CIDR -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 
 service iptables save || iptables-save > /etc/sysconfig/iptables
 
