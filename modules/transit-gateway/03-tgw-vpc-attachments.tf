@@ -2,7 +2,7 @@
 # Public / Egress VPC attachment 
 # -----------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_id = aws_ec2_transit_gateway.tgw.id
   vpc_id = module.public_vpc.vpc_id
   subnet_ids = module.public_vpc_tgw_subnets.tgw_subnet_ids
   
@@ -21,7 +21,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "public" {
 # EKS Private VPC attachment
 # -----------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_id = aws_ec2_transit_gateway.tgw.id
   vpc_id = module.eks_private_vpc.vpc_id
   subnet_ids = module.eks_private_vpc_tgw_subnets.tgw_subnet_ids
   
@@ -40,7 +40,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "eks" {
 # Database VPC attachment
 # --------------------------------------------------------------
 resource "aws_ec2_transit_gateway_vpc_attachment" "database" {
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_id = aws_ec2_transit_gateway.tgw.id
   vpc_id = module.database_vpc.vpc_id
   subnet_ids = module.database_vpc_tgw_subnets.tgw_subnet_ids
 
