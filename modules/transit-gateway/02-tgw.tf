@@ -19,7 +19,7 @@ resource "aws_ec2_transit_gateway" "tgw" {
   tags = merge(
     local.common_tags,
     {
-      Name = "roboshop-dev-tgw"
+      Name = "${var.project}-${var.env}-tgw"
     }
   )
 }
