@@ -3,7 +3,7 @@
 # --------------------------------------------------
 resource "aws_ec2_transit_gateway_route_table" "public" {
 
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_id = aws_ec2_transit_gateway.tgw.id
 
   tags = merge(
     local.common_tags,
@@ -18,7 +18,7 @@ resource "aws_ec2_transit_gateway_route_table" "public" {
 # --------------------------------------------------
 resource "aws_ec2_transit_gateway_route_table" "eks" {
 
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_id = aws_ec2_transit_gateway.tgw.id
 
   tags = merge(
     local.common_tags,
@@ -33,7 +33,7 @@ resource "aws_ec2_transit_gateway_route_table" "eks" {
 # --------------------------------------------------
 resource "aws_ec2_transit_gateway_route_table" "database" {
 
-  transit_gateway_id = aws_ec2_transit_gateway.roboshop.id
+  transit_gateway_id = aws_ec2_transit_gateway.tgw.id
 
   tags = merge(
     local.common_tags,
