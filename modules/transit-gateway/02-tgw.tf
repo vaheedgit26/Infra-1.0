@@ -1,7 +1,7 @@
 # --------------------------------------------------
 # Create Transit Gateway 
 # --------------------------------------------------
-resource "aws_ec2_transit_gateway" "roboshop" {
+resource "aws_ec2_transit_gateway" "tgw" {
   description = "RoboShop DEV Transit Gateway"
   amazon_side_asn = 64512
   
@@ -26,5 +26,5 @@ resource "aws_ec2_transit_gateway" "roboshop" {
 
 output "transit_gateway_id" {
   description = "RoboShop DEV Transit Gateway ID"
-  value       = aws_ec2_transit_gateway.roboshop.id
+  value       = aws_ec2_transit_gateway.tgw.id
 }
