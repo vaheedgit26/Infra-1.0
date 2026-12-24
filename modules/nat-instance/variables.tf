@@ -4,9 +4,10 @@ variable "public_subnet_cidr"   { type = list(any) }
 variable "private_subnet_cidr"  { type = list      }
 # variable "private_subnet_ids" { type = list      }
 
-variable "private_route_table_id"           { default = null }
-variable "database_route_table_id"          { default = null }
-variable "tgw_attachment_route_table_id"    { default = null }
+variable "private_route_table_id"             { default = null }
+variable "database_route_table_id"            { default = null }
+variable "tgw_attachment_vpc_route_table_id"  { default = null }
+
 # variable "nat_primary_network_interface_id" { type = string  }
 
 variable "is_nat_instance" { default = true }
