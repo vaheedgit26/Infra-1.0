@@ -1,7 +1,16 @@
 ################  NAT Instance variables  ####################################
 variable "vpc_id" {}
-variable "public_subnet_cidr"   { type = list(any) }
-variable "private_subnet_cidr"  { type = list      }
+
+variable "public_subnet_cidr" { 
+  type    = list(any) 
+  default = []
+}
+
+variable "private_subnet_cidr" { 
+  type = list
+  default = []
+}
+
 # variable "private_subnet_ids" { type = list      }
 
 variable "private_route_table_id"             { default = null }
