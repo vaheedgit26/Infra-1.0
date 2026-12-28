@@ -13,6 +13,7 @@ output "database_subnet_cidr"    { value = var.database_subnet_cidr }
 output "public_subnet_ids"       { value = aws_subnet.public[*].id  }
 output "private_subnet_ids"      { value = aws_subnet.private.*.id  }
 output "database_subnet_ids"     { value = aws_subnet.database.*.id }
+output "alb_subnet_ids"          { value = aws_subnet.alb.[*].id    }
 
 output "public_route_table_id"   { value = length(aws_route_table.public) > 0 ? aws_route_table.public[0].id : null     }
 output "private_route_table_id"  { value = length(aws_route_table.private) > 0 ? aws_route_table.private[0].id : null   }
