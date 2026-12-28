@@ -10,6 +10,7 @@ module "nat_sg" {
 
 # Security group for Private Subnet Instances
 module "private_sg" {
+    count = length(var.public_subnet_cidr) > 0 ? 1 : 0
     source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/sg"
     
     vpc_id         = var.vpc_id
@@ -20,6 +21,7 @@ module "private_sg" {
 
 # Security group for Database Subnet Instances
 module "database_sg" {
+    count = length(var.private_subnet_cidr) > 0 ? 1 : 0
     source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/sg"
     
     vpc_id         = var.vpc_id
@@ -50,6 +52,8 @@ resource "aws_security_group_rule" "vpc-to-nat" {
 
 # Private instances security group rule to allow all traffic from public subnets ( Public Subnets ---> Private Subnets ) 
 resource "aws_security_group_rule" "public-subnet-to-private-subnet" {
+  count = length(module.module.private_sg.sg_id) > 0 ? 1: 0
+  
   type              = "ingress"
   from_port         = 0
   to_port           = 0
@@ -60,6 +64,8 @@ resource "aws_security_group_rule" "public-subnet-to-private-subnet" {
 
 # Database Instances security group rule to allow traffic from Private Subnets ( Private Subnets ---> Database Subnets )
 resource "aws_security_group_rule" "private-subnet-to-database-subnet" {
+  count = length(module.module.database_sg.sg_id) > 0 ? 1: 0
+  
   type              = "ingress"
   from_port         = 0
   to_port           = 0
