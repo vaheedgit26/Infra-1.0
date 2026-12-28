@@ -18,6 +18,7 @@ output "alb_subnet_ids"          { value = aws_subnet.alb.[*].id    }
 output "public_route_table_id"   { value = length(aws_route_table.public) > 0 ? aws_route_table.public[0].id : null     }
 output "private_route_table_id"  { value = length(aws_route_table.private) > 0 ? aws_route_table.private[0].id : null   }
 output "database_route_table_id" { value = length(aws_route_table.database) > 0 ? aws_route_table.database[0].id : null }
+output "alb_route_table_id"      { value = length(aws_route_table.alb) > 0 ? aws_route_table.alb[0].id : null           }
 # output "tgw_route_table_id"      { value = length(aws_route_table.tgw) > 0 ? aws_route_table.tgw[0].id : null           }
 
 # This returns entire 'internet_gateway' object, if you want only 'id' then use "aws_internet_gateway.internet_gateway.id"
