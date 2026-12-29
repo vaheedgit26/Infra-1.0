@@ -59,7 +59,7 @@ resource "aws_security_group_rule" "public-subnet-to-private-subnet" {
   to_port           = 0
   protocol          = "-1"
   cidr_blocks       = var.public_subnet_cidr   # [var.cidr_blocks[3]]
-  security_group_id = module.private_sg.sg_id    # aws_security_group.sg_test_instance.id
+  security_group_id = module.private_sg[0].sg_id    # aws_security_group.sg_test_instance.id
 }
 
 # Database Instances security group rule to allow traffic from Private Subnets ( Private Subnets ---> Database Subnets )
@@ -71,7 +71,7 @@ resource "aws_security_group_rule" "private-subnet-to-database-subnet" {
   to_port           = 0
   protocol          = "-1"
   cidr_blocks       = var.private_subnet_cidr
-  security_group_id = module.database_sg.sg_id    # aws_security_group.sg_nat_instance.id
+  security_group_id = module.database_sg[0].sg_id    # aws_security_group.sg_nat_instance.id
 }
 
 # All the outbound rules for each security group will be automatically set when we call security group module ( we have already defined there )
