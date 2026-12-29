@@ -52,8 +52,7 @@ resource "aws_security_group_rule" "vpc-to-nat" {
 
 # Private instances security group rule to allow all traffic from public subnets ( Public Subnets ---> Private Subnets ) 
 resource "aws_security_group_rule" "public-subnet-to-private-subnet" {
-  # count = length(module.private_sg[0].sg_id) > 0 ? 1 : 0
-  count = module.private_sg[0].sg_id != "" ? 1 : 0
+  count = length(var.public_subnet_cidr) > 0 ? 1 : 0
   
   type              = "ingress"
   from_port         = 0
@@ -65,7 +64,7 @@ resource "aws_security_group_rule" "public-subnet-to-private-subnet" {
 
 # Database Instances security group rule to allow traffic from Private Subnets ( Private Subnets ---> Database Subnets )
 resource "aws_security_group_rule" "private-subnet-to-database-subnet" {
-  count = length(module.database_sg[0].sg_id) > 0 ? 1 : 0
+  count = length(var.private_subnet_cidr) > 0 ? 1 : 0
   
   type              = "ingress"
   from_port         = 0
