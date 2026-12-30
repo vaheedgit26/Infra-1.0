@@ -48,7 +48,6 @@ resource "aws_security_group_rule" "eks_api_from_bastion" {
   
   security_group_id        = aws_eks_cluster.main.vpc_config[0].cluster_security_group_id
   source_security_group_id = var.bastion_sg_id
-  
 }
 
 # Allow EKS cluster access from Bastion Host on Port: 443 using BASTION CIDRS
@@ -63,8 +62,4 @@ resource "aws_security_group_rule" "eks_api_from_bastion" {
   
   cidr_blocks       = var.bastion_cidrs
   security_group_id = aws_eks_cluster.main.vpc_config[0].cluster_security_group_id
-  
-  
-
-  # source_security_group_id = var.bastion_sg_id
 }
