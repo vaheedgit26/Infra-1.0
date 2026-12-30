@@ -39,7 +39,12 @@ variable "node_disk_size" {
 
 variable "enable_bastion_access" { default = null }
 variable "bastion_sg_id"         { default = null }
-variable "bastion_cidrs"         { default = []   }
+
+variable "bastion_cidrs" { 
+  type     = list(string)
+  default  = []   
+  # nullable = false
+}
 
 
 variable "desired_capacity" { type = number }
